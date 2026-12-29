@@ -1,15 +1,15 @@
 name: Supabase keepalive
 
 # Free-tier Supabase projects pause after ~7 days without database activity,
-# which takes login down in production. One cheap anon-callable query every
-# three days keeps the project awake. The job fails if the project doesn't
+# which takes login down in production. One cheap anon-callable query a
+# day keeps the project awake. The job fails if the project doesn't
 # answer, so a pause or outage shows up as a red run.
 #
 # Note: GitHub disables scheduled workflows after 60 days with no commits to
 # the repo. Re-enable it from the Actions tab if that happens.
 on:
   schedule:
-    - cron: '17 6 */3 * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
